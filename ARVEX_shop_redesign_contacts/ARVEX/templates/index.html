@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a0e">
+  <meta name="description" content="ARVEX — спортивная одежда и экипировка для грэпплинга, джиу-джитсу и тренировок.">
+  <title>ARVEX — Combat Sportswear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="header">
+    <a class="logo" href="#top" aria-label="ARVEX — главная">ARVEX<span>®</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" id="nav">
+      <a href="#catalog">КАТАЛОГ</a>
+      <a href="#about-order">КАК ЗАКАЗАТЬ</a>
+      <a href="#contacts">КОНТАКТЫ</a>
+    </nav>
+    <a class="header-cta" href="#catalog">СМОТРЕТЬ КАТАЛОГ <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal is-visible">
+        <div class="eyebrow"><span class="eyebrow-line"></span> COMBAT SPORTSWEAR / 2026</div>
+        <h1>BUILT<br><em>FOR THE</em><br><span>MAT.</span></h1>
+        <p class="hero-text">Одежда и экипировка для грэпплинга, джиу-джитсу и тех, кто выбирает движение.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalog">ВЫБРАТЬ ЭКИПИРОВКУ <span>↗</span></a>
+          <a class="text-link" href="#contacts">СВЯЗАТЬСЯ <span>↓</span></a>
+        </div>
+        <div class="hero-meta"><span>01 / ARVEX COLLECTION</span><span>MADE TO MOVE</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-glow"></div>
+        <div class="hero-mark">A<span>R</span><small>ARVEX / TRAINING DIVISION</small></div>
+        <div class="art-stamp">ARVEX<br><span>EST. 2026</span></div>
+      </div>
+      <div class="hero-bottom"><span>GRAPPLING · JIU-JITSU · TRAINING</span><a href="#catalog">ЛИСТАЙТЕ ВНИЗ ↓</a></div>
+    </section>
+
+    <section class="ticker" aria-label="Категории ARVEX"><div class="ticker-track"><span>RASHGUARDS</span><b>✳</b><span>FIGHT SHORTS</span><b>✳</b><span>TRAINING TEES</span><b>✳</b><span>RASHGUARDS</span><b>✳</b><span>FIGHT SHORTS</span><b>✳</b></div></section>
+
+    <section class="catalog section" id="catalog">
+      <div class="section-head reveal"><div><div class="eyebrow"><span class="eyebrow-line"></span> ARVEX / SHOP</div><h2>ВЫБЕРИ<br><em>СВОЮ ФОРМУ.</em></h2></div><p>Три направления экипировки.<br>Новые модели скоро появятся в каталоге.</p></div>
+      <div class="category-grid">
+        {% for category in categories %}
+        <article class="category-card reveal reveal-delay-{{ loop.index }}">
+          <div class="category-visual {{ category.tone }}">
+            <span class="category-number">{{ category.number }} / 03</span>
+            <div class="product-placeholder" aria-hidden="true"><span>ARVEX</span><i></i></div>
+            <span class="visual-note">PRODUCT IMAGE<br>COMING SOON</span>
+          </div>
+          <div class="category-info"><div><span class="category-sub">{{ category.sub }}</span><h3>{{ category.name }}</h3><p>{{ category.description }}</p></div><span class="category-arrow">↗</span></div>
+          <div class="category-status">СКОРО В ПРОДАЖЕ</div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="catalog-note">Фотографии, модели, размеры и цены будут добавлены после утверждения первой коллекции.</p>
+    </section>
+
+    <section class="order-strip" id="about-order">
+      <div class="order-strip-inner reveal"><div><span class="eyebrow"><span class="eyebrow-line"></span> ARVEX / CONTACT</span><h2>ЕСТЬ<br><em>ВОПРОСЫ?</em></h2></div><div class="order-copy"><p>Уточнить наличие, размеры, условия доставки или задать вопрос по будущей коллекции можно через форму или напрямую в мессенджере.</p><a class="button button-primary" href="#contacts">НАПИСАТЬ НАМ <span>↗</span></a></div></div>
+    </section>
+
+    <section class="contacts section" id="contacts">
+      <div class="section-head reveal"><div><div class="eyebrow"><span class="eyebrow-line"></span> WE ARE HERE</div><h2>НА СВЯЗИ<br><em>С ARVEX.</em></h2></div><p>Выберите удобный способ связи.<br>Отвечаем по вопросам экипировки и заказов.</p></div>
+      <div class="contact-grid">
+        {% if contacts.phone %}<a class="contact-card reveal" href="{{ contacts.phone_href }}"><span class="contact-icon">↗</span><span class="contact-label">ТЕЛЕФОН</span><strong>{{ contacts.phone }}</strong><small>Позвонить</small></a>{% endif %}
+        {% if contacts.whatsapp %}<a class="contact-card reveal" href="{{ contacts.whatsapp_href }}" target="_blank" rel="noopener"><span class="contact-icon">↗</span><span class="contact-label">WHATSAPP</span><strong>Написать нам</strong><small>Открыть чат</small></a>{% endif %}
+        {% if contacts.telegram %}<a class="contact-card reveal" href="{{ contacts.telegram_href }}" target="_blank" rel="noopener"><span class="contact-icon">↗</span><span class="contact-label">TELEGRAM</span><strong>@{{ contacts.telegram }}</strong><small>Перейти в Telegram</small></a>{% endif %}
+        {% if contacts.instagram %}<a class="contact-card reveal" href="{{ contacts.instagram_href }}" target="_blank" rel="noopener"><span class="contact-icon">↗</span><span class="contact-label">INSTAGRAM</span><strong>@{{ contacts.instagram }}</strong><small>Открыть профиль</small></a>{% endif %}
+        {% if not contacts.phone and not contacts.whatsapp and not contacts.telegram and not contacts.instagram %}
+        <div class="contacts-empty reveal"><span class="contact-icon">＋</span><strong>КОНТАКТЫ СКОРО ПОЯВЯТСЯ</strong><p>Добавим телефон, WhatsApp, Telegram и Instagram после получения данных.</p></div>
+        {% endif %}
+      </div>
+      <form class="lead-form reveal" id="leadForm">
+        <div class="form-heading"><span class="category-sub">DIRECT REQUEST / 01</span><h3>ОСТАВИТЬ ЗАПРОС</h3><p>Оставьте контакты — мы свяжемся с вами.</p></div>
+        <div class="form-fields"><input name="name" placeholder="Ваше имя" autocomplete="name" required><input name="contact" placeholder="Телефон или @username" autocomplete="tel" required><textarea name="message" rows="3" placeholder="Что вас интересует? (необязательно)"></textarea><button class="button button-primary" type="submit">ОТПРАВИТЬ <span>↗</span></button><p class="form-message" id="formMessage" aria-live="polite">Отправка заявок станет доступна после подключения Telegram менеджера.</p></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="logo" href="#top">ARVEX<span>®</span></a><span>COMBAT SPORTSWEAR</span><span>© 2026 ARVEX. ALL RIGHTS RESERVED.</span></footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>
